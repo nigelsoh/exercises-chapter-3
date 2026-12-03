@@ -104,4 +104,16 @@ class Polynomial:
     def __call__(self, x):
         return sum( a * x**i for i, a in enumerate(self.coefficients))
 
+    def dx(self):
+        output = Polynomial((0,))
+        if len(self.coefficients) > 1:
+            for i, a in enumerate(self.coefficients):
+                if i >= 1:
+                    output += Polynomial((0,)*(i-1) + (i*a,))
+            return output
         
+        else:
+            return Polynomial((0,))
+
+def derivative(polynomial: Polynomial):
+    return polynomial.dx()
