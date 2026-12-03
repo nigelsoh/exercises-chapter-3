@@ -70,3 +70,24 @@ class Polynomial:
 
     def __rsub__(self, other):
         return other + Polynomial(tuple(-b for b in self.coefficients))
+
+    def __mul__(self, other):
+
+        if isinstance(other, Polynomial):
+            output = Polynomial((0,))
+            for i, a in enumerate(self.coefficients):
+                for j, b in enumerate(other.coefficients):
+                    output += Polynomial((0,) * (i+j) + (a * b, ))
+
+            return output
+
+        elif isinstance(other, Number):
+            return Polynomial(tuple(a*other for a in self.coefficients))
+
+        else:
+            return NotImplemented
+
+    def __rmul__(self, other):
+        return self * other
+        
+
