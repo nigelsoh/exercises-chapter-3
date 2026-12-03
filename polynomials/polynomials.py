@@ -101,4 +101,7 @@ class Polynomial:
         else:
             return NotImplemented
 
+    def __call__(self, x):
+        return sum( a * x**i for i, a in enumerate(self.coefficients))
+
         
