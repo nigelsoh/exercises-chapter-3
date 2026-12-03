@@ -1,4 +1,5 @@
 from numbers import Number
+from numbers import Integral
 
 
 class Polynomial:
@@ -89,5 +90,15 @@ class Polynomial:
 
     def __rmul__(self, other):
         return self * other
-        
 
+    def __pow__(self, other):
+        if isinstance(other, Integral) and other >= 0:
+            output = Polynomial((1,))
+            for _ in range(other):
+                output *= self
+            return output
+        
+        else:
+            return NotImplemented
+
+        
